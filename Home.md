@@ -1,64 +1,60 @@
-# Pull Request (PR) Creation
+# Configuring CI/CD
 
 ## Introduction
 
-Creating a Pull Request (PR) is a crucial step in the development process, allowing team members to review and merge code changes into the main branch. This guide provides step-by-step instructions on how to create a new PR and fill in the required information using a PR template.
+Configuring Continuous Integration/Continuous Deployment (CI/CD) pipelines is essential for automating the build, test, and deployment processes in software development. This guide outlines how to set up CI/CD pipelines with specific trigger points and job configurations.
+
+## Prerequisites
+
+Before configuring CI/CD pipelines, ensure that you have the necessary permissions and access to the repository settings.
 
 ## Step-by-Step Guide
 
-### 1. Navigate to the Repository
+### 1. Removal of Old Files
 
-- Open your web browser and go to the GitHub repository where you want to create the PR.
+- Start by removing the old CI/CD files, such as `feature.yml` and `upgrade.yml`, from the repository. These files are no longer needed and may cause conflicts with the new pipeline configurations.
 
-### 2. Click on the "Pull requests" Tab
+### 2. Creation of New Files
 
-- Once you're in the repository, navigate to the "Pull requests" tab located near the top of the page.
+- Create three new CI/CD files with the following names and configurations:
 
-### 3. Click on the "New pull request" Button
+1. **testserverCICD.yml**:
+   - Configure the pipeline with the following jobs:
+     - PR Validator: Validates pull requests to ensure they meet specified criteria.
+     - Build: Builds the application code.
+     - Deploy: Deploys the application to the test server.
+     - Notification Post Jobs: Sends notifications about the deployment status.
 
-- Click on the green "New pull request" button to start the PR creation process.
+2. **stageServerCICD.yml**:
+   - Configure the pipeline with the following jobs:
+     - Build: Builds the application code.
+     - Deploy: Deploys the application to the staging server.
+     - Notification Post Jobs: Sends notifications about the deployment status.
 
-### 4. Select Branches
+3. **prodServerCICD.yml**:
+   - Configure the pipeline with the following jobs:
+     - Build: Builds the application code.
+     - Deploy: Deploys the application to the production server.
+     - Notification Post Jobs: Sends notifications about the deployment status.
 
-- Choose the branches you want to compare for the PR. Typically, you'll compare the branch containing your changes with the main branch.
+### 3. Trigger Points and Configuration
 
-### 5. Review Changes
+- Specify the trigger points for each pipeline:
+  - **testserverCICD**:
+    - Triggered when developers create pull requests.
+  - **stageServerCICD**:
+    - Triggered when code is merged into the main branch.
+  - **prodServerCICD**:
+    - Triggered when a new tag is created on the main branch (e.g., V0.0.1 - major, minor, micro).
 
-- Review the changes that will be included in the PR to ensure they are correct and complete.
+### 4. Configuration Process
 
-### 6. Fill in PR Information
-
-- If a PR template is generated, fill in the requested information such as:
-  - Description of Changes
-  - Testing Instructions
-  - Related Issues or Jira Stories
-  - Any Additional Context or Information
-
-- If a PR template is not generated:
-  - Visit the link provided to access the PR template file.
-  - Download the PR template file and place it in the GitHub folder of the main branch of your repository.
-  - Return to the PR creation page and paste the content of the PR template into the description box.
-  - Fill in the required information as instructed in the template.
-
-### 7. Assign Reviewers
-
-- Assign reviewers to the PR who will review your changes. You can do this by clicking on the "Reviewers" section and entering the GitHub usernames of the reviewers.
-
-### 8. Naming Standard for Pull Requests
-
-- Follow the naming standard for PRs, which typically includes a prefix indicating the type of change followed by a brief description of the change. For example:
-  - Feature: Implement new user authentication system
-  - Bugfix: Fix issue with login form validation
-  - Refactor: Update database schema for improved performance
-
-### 9. Create Pull Request
-
-- Once all required information is filled in, reviewers are assigned, and the PR follows the naming standard, click on the "Create pull request" button to submit your PR.
-
-### 10. Await Review and Merge
-
-- Your PR will now be visible to the assigned reviewers who will review your changes. Once approved, the PR can be merged into the main branch.
+- Navigate to the repository settings on GitHub.
+- Go to the "Actions" tab and click on "Set up a workflow yourself" to create a new workflow file.
+- Copy the content of the respective `testserverCICD.yml`, `stageServerCICD.yml`, or `prodServerCICD.yml` file and paste it into the new workflow file.
+- Review and customize the configuration as per your project requirements.
+- Commit the changes to the main branch to trigger the CI/CD pipelines.
 
 ## Conclusion
 
-Following these steps will help you create a new Pull Request with the necessary information using a PR template and adhere to the PR naming standards. PRs are essential for collaborating and integrating changes effectively within a team.
+Configuring CI/CD pipelines with specific trigger points and job configurations streamlines the software development process, ensuring efficient and consistent deployment of applications across different environments.
